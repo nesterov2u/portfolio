@@ -376,22 +376,6 @@ content:
                     label: EN
                     type: text
                     required: true
-              - name: principles
-                label: Principles
-                type: object
-                list: true
-                fields:
-                  - name: id
-                    label: ID
-                    type: string
-                  - name: ru
-                    label: RU
-                    type: string
-                    required: true
-                  - name: en
-                    label: EN
-                    type: string
-                    required: true
 
           - name: contact
             label: Contact section

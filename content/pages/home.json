@@ -150,23 +150,6 @@
         "ru": "Сейчас мне особенно интересны роли Product Designer, где важны качество, насмотренность, системность и внимание к деталям.",
         "en": "Right now I am especially interested in Product Designer roles where quality, visual sensitivity, systems thinking, and attention to detail matter."
       }
-    ],
-    "principles": [
-      {
-        "id": "clarity",
-        "ru": "Ясность без лишнего шума",
-        "en": "Clarity without unnecessary noise"
-      },
-      {
-        "id": "systems",
-        "ru": "Система вместо случайных решений",
-        "en": "Systems over random decisions"
-      },
-      {
-        "id": "expression",
-        "ru": "Выразительность там, где она уместна",
-        "en": "Expression where it adds value"
-      }
     ]
   },
   "contact": {

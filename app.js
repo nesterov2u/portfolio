@@ -695,26 +695,8 @@ const renderAbout = (home, lang) => `
           lang
         )}</p>
       </div>
-      <div class="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)]">
-        <div class="space-y-6 text-base leading-8 text-ink/72 md:text-lg">
-          ${home.about.paragraphs.map((paragraph) => `<p class="cms-text">${textFor(paragraph, lang)}</p>`).join("")}
-        </div>
-        <div class="glass-edge rounded-[1.8rem] border bg-white/72 p-6 md:p-7">
-          <p class="mb-5 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-ink/50">
-            ${lang === "ru" ? "Принципы" : "Principles"}
-          </p>
-          <div class="space-y-3">
-            ${home.about.principles
-              .map(
-                (principle) => `
-                  <div class="rounded-2xl bg-panel px-4 py-4 text-sm font-semibold leading-6 text-ink md:text-base">
-                    ${textFor(principle, lang)}
-                  </div>
-                `
-              )
-              .join("")}
-          </div>
-        </div>
+      <div class="max-w-3xl space-y-6 text-base leading-8 text-ink/72 md:text-lg">
+        ${home.about.paragraphs.map((paragraph) => `<p class="cms-text">${textFor(paragraph, lang)}</p>`).join("")}
       </div>
     </div>
   </section>
