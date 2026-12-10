@@ -366,52 +366,6 @@ const renderProofIcon = (point) => {
   return proofIcon(point.icon);
 };
 
-const focusIcon = (name) => {
-  const base = "h-5 w-5 text-white";
-  const icons = {
-    product: `
-      <svg class="${base}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="4" y="5" width="16" height="14" rx="3"></rect>
-        <path d="M8 9h8"></path>
-        <path d="M8 13h4"></path>
-      </svg>
-    `,
-    visual: `
-      <svg class="${base}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="3"></circle>
-        <path d="M3 12c2.3-4.5 5.3-6.8 9-6.8s6.7 2.3 9 6.8c-2.3 4.5-5.3 6.8-9 6.8S5.3 16.5 3 12z"></path>
-      </svg>
-    `,
-    range: `
-      <svg class="${base}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="4" y="4" width="7" height="7" rx="1.5"></rect>
-        <rect x="13" y="4" width="7" height="7" rx="1.5"></rect>
-        <rect x="4" y="13" width="7" height="7" rx="1.5"></rect>
-        <path d="M16.5 13v7"></path>
-        <path d="M13 16.5h7"></path>
-      </svg>
-    `,
-    team: `
-      <svg class="${base}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="9" cy="9" r="3"></circle>
-        <circle cx="17" cy="8" r="2.5"></circle>
-        <path d="M4.5 18c.8-2.5 2.6-4 5-4s4.2 1.5 5 4"></path>
-        <path d="M15 16.5c.5-1.7 1.7-2.8 3.5-3.1"></path>
-      </svg>
-    `
-  };
-
-  return icons[name] || icons.product;
-};
-
-const renderFocusIcon = (item) => {
-  if (item.icon_asset) {
-    return `<img class="h-5 w-5 object-contain" src="${assetUrl(item.icon_asset)}" alt="" />`;
-  }
-
-  return focusIcon(item.icon);
-};
-
 const contactIcon = (name) => {
   const base = "h-5 w-5 text-white";
   const icons = {
@@ -597,11 +551,11 @@ const renderHero = (home, ui, lang) => `
 
 const renderProofPoints = (points, lang) => `
   <section class="container-wide section-reveal pt-4 pb-10 md:pt-4 md:pb-14">
-    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+    <div class="hero-proof-grid grid gap-4 xl:grid-cols-4">
       ${points
         .map(
           (point) => `
-            <div class="glass-edge rounded-[1.4rem] border bg-white/65 px-6 py-4 backdrop-blur-sm md:px-10">
+            <div class="py-4">
               <div class="mb-4 flex text-ink">
                 ${renderProofIcon(point)}
               </div>
@@ -631,9 +585,8 @@ const renderFocus = (home, lang) => `
           .map(
             (item) => `
               <article class="section-reveal focus-card rounded-[1.7rem] border bg-white p-6 md:p-7">
-                <div class="focus-card-label inline-flex items-center gap-2 rounded-full border border-ink/12 bg-panel px-3.5 py-1.5 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-ink md:text-[0.82rem]">
-                  ${renderFocusIcon(item)}
-                  <span>${textFor(item.title, lang)}</span>
+                <div class="focus-card-label text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-ink md:text-[0.82rem]">
+                  ${textFor(item.title, lang)}
                 </div>
                 <p class="focus-card-body cms-text mt-5 max-w-xl text-base leading-7 md:text-[1.02rem]">${textFor(item.text, lang)}</p>
               </article>
